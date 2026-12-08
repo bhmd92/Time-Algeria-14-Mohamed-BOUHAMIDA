@@ -67,6 +67,7 @@ h1{font-size:clamp(2.6rem,9vw,4.8rem);line-height:1.25;margin:0;font-weight:700}
 .counterbox .cline{line-height:1.2}
 .counterbox .cline .cv{display:block;direction:ltr;text-align:start;white-space:nowrap;font-family:"Reem Kufi",sans-serif;font-variant-numeric:tabular-nums;font-size:clamp(2rem,8.4vw,4.6rem);font-weight:600;color:var(--live);line-height:1.25}
 [dir="rtl"] .counterbox .cline .cv{text-align:right}
+.counterbox .cline .cv .gs{display:inline-block;width:.32em}
 .counterbox .cline .cu{display:block;color:var(--muted);font-size:1.05rem;line-height:1.7;margin-top:.1rem}
 
 .datebox .wd{font-family:"Reem Kufi",sans-serif;font-size:1.8rem;font-weight:600;color:var(--gold);line-height:1.5;display:block}
@@ -410,13 +411,13 @@ ar:{ud:"عدد الأيام:",uy:"سنة",cy:"سنة في الماضي",um:"مل
     var t=new Date(),
         n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-start)/86400000),
         f=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/86400;
-    var y=((n+f)*1000).toFixed(2).split('.'),ip=y[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0');cnt.textContent=ip+'.'+y[1];
+    var y=((n+f)*1000).toFixed(2).split('.'),ip=y[0].replace(/\B(?=(\d{3})+(?!\d))/g,'<span class="gs"></span>');cnt.innerHTML=ip+'.'+y[1];
   }
   counter();
   setInterval(counter,100);
 
   /* language switcher */
-  var sel={value:'ar',addEventListener:function(){}},d0=document.getElementById('d0');
+  var d0=document.getElementById('d0');
   function applyLang(l){
     LANG=T[l]?l:'ar';
     var r=document.documentElement,rtl=LANG==='ar'||LANG==='fa'||LANG==='ur';
@@ -435,14 +436,6 @@ ar:{ud:"عدد الأيام:",uy:"سنة",cy:"سنة في الماضي",um:"مل
     document.getElementById('ft').textContent=document.title;
     update();convert();tick();counter();
   }
-  sel.addEventListener('change',function(){
-    try{localStorage.setItem('lang',sel.value);}catch(e){}
-    applyLang(sel.value);
-  });
-  var sv='ar';
-  
-  sel.value=T[sv]?sv:'ar';
-  if(sel.value!=='ar')applyLang(sel.value);
 })();
 </script>
 <script>
